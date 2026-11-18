@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ExternalLink, ShoppingBag, Sparkles } from "lucide-react";
 import { JournalChrome } from "@/components/JournalChrome";
 import { getProducts, getSocialLinks, type Product, type SocialLink } from "@/lib/content";
+import { setPageMeta } from "@/lib/seo";
 
 const storePlatforms = new Set(["etsy", "gumroad"]);
 
@@ -11,7 +12,18 @@ export default function Shop() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Shop | Unsent Melodies — Pet Memories, Comfort & Calm";
+    setPageMeta({
+      title: "The Shop | Unsent Melodies",
+      description: "Thoughtful digital keepsakes and gentle tools for remembering, reflecting, and caring for pets.",
+      path: "/shop",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "The Shop | Unsent Melodies",
+        description: "Thoughtful digital keepsakes and gentle tools for remembering, reflecting, and caring for pets.",
+        url: "https://www.unsentmelodies.com/shop",
+      },
+    });
     void Promise.all([getProducts(), getSocialLinks()]).then(([nextProducts, nextLinks]) => {
       setProducts(nextProducts);
       setLinks(nextLinks);

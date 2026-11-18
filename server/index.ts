@@ -35,6 +35,14 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
     title: "The Journal | Unsent Melodies",
     description: "Gentle, practical notes about pet loss, dog behavior, and calmer evenings from Unsent Melodies.",
   },
+  "/start-here": {
+    title: "Start Here | Unsent Melodies",
+    description: "Find a gentle place to begin with pet loss support, remembrance stories, calming music, and practical guidance.",
+  },
+  "/pet-loss-support": {
+    title: "Pet Loss Support | Unsent Melodies",
+    description: "A gentle pet loss support hub with practical guides, memorial ideas, quiet stories, and calming music for grieving pet people.",
+  },
   "/stories": {
     title: "Stories & Listening | Unsent Melodies",
     description: "Quiet stories and listening reflections for the bonds that shape a home.",
@@ -42,6 +50,10 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
   "/shop": {
     title: "The Shop | Unsent Melodies",
     description: "Thoughtful digital keepsakes and gentle tools for remembering, reflecting, and caring for pets.",
+  },
+  "/shop/pet-loss-support-bundle": {
+    title: "Pet Loss Support Bundle | Gentle Digital Grief & Memorial Tools",
+    description: "A gentle pet loss support collection with a practical checklist, grief journal, farewell letters, and printable affirmation cards for remembering a beloved dog or cat.",
   },
   "/about": {
     title: "About Unsent Melodies",

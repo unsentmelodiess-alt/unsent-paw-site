@@ -6,7 +6,7 @@ export const siteConfig = {
   social: {
     youtube: "https://www.youtube.com/channel/UCyTzBEJFvEvFfREmZhSRmdw",
     support: "https://buymeacoffee.com/unsentmelodies",
-    etsy: "https://www.etsy.com/",
+    etsy: "https://unsentmelodies.etsy.com",
   },
   assets: {
     logo: "/images/logo.webp",
