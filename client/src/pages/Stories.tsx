@@ -60,7 +60,7 @@ export default function Stories() {
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight tracking-[-.05em] sm:text-5xl">Find a note for the day you are having.</h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/journal" className="inline-flex items-center gap-2 rounded-full bg-[#e5b17c] px-5 py-3 text-xs font-bold text-[#302a23]">Visit the Journal <ArrowRight className="size-4" /></Link>
-              <Link href="/#memory-wall" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-bold text-white">Leave a memory <ArrowRight className="size-4" /></Link>
+              <Link href="/#memory-wall" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-bold text-white">Leave a memory <ArrowRight className="size-4" /></Link><Link href="/pet-loss-support" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-xs font-bold text-white">Visit the support hub <ArrowRight className="size-4" /></Link>
             </div>
           </div>
         </section>
