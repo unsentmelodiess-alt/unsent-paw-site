@@ -47,7 +47,7 @@ const modules: Module[] = [
   ]},
   { table: "community_stories", label: "Community stories", fields: [
     { key: "title", label: "Story title", required: true }, { key: "pet_name", label: "Pet name", required: true },
-    { key: "story_body", label: "Story text", type: "textarea", required: true }, { key: "author_display", label: "Public author name" },
+    { key: "story_body", label: "Story text", type: "textarea", required: true }, { key: "story_type", label: "Type: loss / rescue / adoption / recovery / life_together / other", required: true }, { key: "author_display", label: "Public author name" },
     { key: "private_email", label: "Private email", type: "url" }, { key: "consent_publish", label: "Publish consent: true / false", required: true },
     { key: "consent_media", label: "Media consent: true / false", required: true }, { key: "status", label: "Status: pending / approved / rejected", required: true },
   ]},
