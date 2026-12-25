@@ -19,10 +19,20 @@ const communityStoryNextSteps: Record<CommunityStory["storyType"], { label: stri
   life_together: { label: "Read how to make a memory box", href: "/journal/how-to-make-a-memory-box-for-your-pet" },
   other: { label: "Read a gentle support guide", href: "/journal/how-to-cope-with-the-loss-of-a-pet" },
 };
+const communityStoryFilters: Array<{ value: CommunityStory["storyType"] | "all"; label: string }> = [
+  { value: "all", label: "All stories" },
+  { value: "loss", label: "Loss and remembrance" },
+  { value: "rescue", label: "Rescue" },
+  { value: "adoption", label: "Adoption" },
+  { value: "recovery", label: "Recovery" },
+  { value: "life_together", label: "Life together" },
+  { value: "other", label: "Other" },
+];
 
 export default function Stories() {
   const [items, setItems] = useState(stories);
   const [communityStories, setCommunityStories] = useState<CommunityStory[]>([]);
+  const [communityStoryFilter, setCommunityStoryFilter] = useState<CommunityStory["storyType"] | "all">("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   useEffect(() => {
     void getStories().then(setItems);
@@ -33,6 +43,7 @@ export default function Stories() {
       path: "/stories",
     });
   }, []);
+  const visibleCommunityStories = communityStoryFilter === "all" ? communityStories : communityStories.filter((story) => story.storyType === communityStoryFilter);
   return (
     <JournalChrome>
       <main>
@@ -64,7 +75,7 @@ export default function Stories() {
               </article>
             ))}
           </div>
-          {communityStories.length > 0 && <section className="mt-24"><p className="eyebrow"><Leaf className="size-3" />From the community</p><h2 className="mt-4 font-display text-5xl tracking-[-.05em]">Stories shared with permission.</h2><p className="mt-4 max-w-2xl leading-7 text-[#625e53] dark:text-[#cfc8bc]">These stories were sent by pet people and reviewed before publication. Read gently, and remember that every life is more than a single page.</p><div className="mt-10 grid gap-5 lg:grid-cols-2">{communityStories.map((story) => { const nextStep = communityStoryNextSteps[story.storyType]; return <article key={story.id} className="rounded-[1.8rem] border border-[#ded5c7] bg-[#f5efe4] p-7 dark:border-white/10 dark:bg-white/5"><p className="text-[.64rem] font-bold uppercase tracking-[.18em] text-[#75836D]">{communityStoryTypeLabels[story.storyType]} · in memory of {story.petName}</p><h3 className="mt-4 font-display text-3xl leading-tight">{story.title}</h3><p className="mt-4 whitespace-pre-line text-base leading-7 text-[#625a4f] dark:text-[#d3cdc2]">{story.storyBody}</p><p className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#8a7a69]">Shared by {story.authorDisplay}</p><div className="mt-7 border-t border-[#d9d0c0] pt-6 dark:border-white/10"><p className="text-[.64rem] font-bold uppercase tracking-[.18em] text-[#75836D]">A gentle next step</p><div className="mt-4 flex flex-wrap gap-3"><Link href={nextStep.href} className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">{nextStep.label} <ArrowRight className="size-4" /></Link><a href="/#listen" className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">Listen for a while <ArrowRight className="size-4" /></a><Link href="/#memory-wall" className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">Leave a memory <ArrowRight className="size-4" /></Link></div></div></article>; })}</div></section>}
+          {communityStories.length > 0 && <section className="mt-24"><p className="eyebrow"><Leaf className="size-3" />From the community</p><h2 className="mt-4 font-display text-5xl tracking-[-.05em]">Stories shared with permission.</h2><p className="mt-4 max-w-2xl leading-7 text-[#625e53] dark:text-[#cfc8bc]">These stories were sent by pet people and reviewed before publication. Read gently, and remember that every life is more than a single page.</p><div className="mt-8 flex flex-wrap gap-2" aria-label="Filter community stories">{communityStoryFilters.map((filter) => <button key={filter.value} type="button" onClick={() => setCommunityStoryFilter(filter.value)} aria-pressed={communityStoryFilter === filter.value} className={`rounded-full border px-4 py-2 text-xs font-bold transition ${communityStoryFilter === filter.value ? "border-[#75836D] bg-[#75836D] text-white" : "border-[#cfc5b4] text-[#5e6d57] hover:bg-[#ece6da] dark:border-white/20 dark:text-[#d8e0d2] dark:hover:bg-white/10"}`}>{filter.label}</button>)}</div>{visibleCommunityStories.length > 0 ? <div className="mt-10 grid gap-5 lg:grid-cols-2">{visibleCommunityStories.map((story) => { const nextStep = communityStoryNextSteps[story.storyType]; return <article key={story.id} className="rounded-[1.8rem] border border-[#ded5c7] bg-[#f5efe4] p-7 dark:border-white/10 dark:bg-white/5"><p className="text-[.64rem] font-bold uppercase tracking-[.18em] text-[#75836D]">{communityStoryTypeLabels[story.storyType]} · in memory of {story.petName}</p><h3 className="mt-4 font-display text-3xl leading-tight">{story.title}</h3><p className="mt-4 whitespace-pre-line text-base leading-7 text-[#625a4f] dark:text-[#d3cdc2]">{story.storyBody}</p><p className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#8a7a69]">Shared by {story.authorDisplay}</p><div className="mt-7 border-t border-[#d9d0c0] pt-6 dark:border-white/10"><p className="text-[.64rem] font-bold uppercase tracking-[.18em] text-[#75836D]">A gentle next step</p><div className="mt-4 flex flex-wrap gap-3"><Link href={nextStep.href} className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">{nextStep.label} <ArrowRight className="size-4" /></Link><a href="/#listen" className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">Listen for a while <ArrowRight className="size-4" /></a><Link href="/#memory-wall" className="inline-flex items-center gap-2 text-xs font-bold text-[#5e6d57]">Leave a memory <ArrowRight className="size-4" /></Link></div></div></article>; })}</div> : <p className="mt-10 rounded-2xl border border-[#ded5c7] bg-[#f5efe4] p-5 text-sm text-[#625a4f] dark:border-white/10 dark:bg-white/5 dark:text-[#cfc8bc]">No approved stories in this category yet. You can share the first one.</p>}</section>}
           <div className="mt-24 rounded-[1.8rem] bg-[#302d27] p-8 text-[#f5f0e8] sm:p-12">
             <p className="eyebrow text-[#b7c7ae]"><Leaf className="size-3" />Continue gently</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight tracking-[-.05em] sm:text-5xl">Find a note for the day you are having.</h2>
