@@ -48,6 +48,12 @@ export type CommunityStory = {
   storyType: "loss" | "rescue" | "adoption" | "recovery" | "life_together" | "other";
   authorDisplay: string;
 };
+const communityStoryTypes: CommunityStory["storyType"][] = ["loss", "rescue", "adoption", "recovery", "life_together", "other"];
+
+function asCommunityStoryType(value: unknown): CommunityStory["storyType"] {
+  const type = String(value ?? "other");
+  return communityStoryTypes.includes(type as CommunityStory["storyType"]) ? type as CommunityStory["storyType"] : "other";
+}
 
 const fallbackProducts: Product[] = [{
   slug: "after-pet-loss-support-checklist",
@@ -178,7 +184,7 @@ export async function submitTribute(input: { name: string; dates: string; note: 
 export async function getApprovedCommunityStories(): Promise<CommunityStory[]> {
   if (!supabase) return [];
   const { data } = await supabase.from("community_stories").select("id,title,pet_name,story_body,story_type,author_display").eq("status", "approved").eq("consent_publish", true).order("created_at", { ascending: false }).limit(40);
-  return (data ?? []).map((row) => ({ id: String(row.id ?? ""), title: String(row.title ?? ""), petName: String(row.pet_name ?? ""), storyBody: String(row.story_body ?? ""), storyType: String(row.story_type ?? "other") as CommunityStory["storyType"], authorDisplay: String(row.author_display ?? "A community member") })).filter((row) => row.id && row.title && row.storyBody);
+  return (data ?? []).map((row) => ({ id: String(row.id ?? ""), title: String(row.title ?? ""), petName: String(row.pet_name ?? ""), storyBody: String(row.story_body ?? ""), storyType: asCommunityStoryType(row.story_type), authorDisplay: String(row.author_display ?? "A community member") })).filter((row) => row.id && row.title && row.storyBody);
 }
 
 export async function submitCommunityStory(input: { title: string; petName: string; storyBody: string; storyType: CommunityStory["storyType"]; authorDisplay: string; privateEmail: string; consentPublish: boolean; consentMedia: boolean }): Promise<{ ok: boolean; message: string }> {
