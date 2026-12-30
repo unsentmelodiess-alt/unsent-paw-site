@@ -39,7 +39,7 @@ export default function Stories() {
     void getApprovedCommunityStories().then(setCommunityStories);
     setPageMeta({
       title: "Stories & Listening | Unsent Melodies",
-      description: "Quiet stories and listening reflections for the bonds that shape a home.",
+      description: "Read quiet pet remembrance, rescue, adoption, and recovery stories, or share your own story for gentle review before publication.",
       path: "/stories",
     });
   }, []);
